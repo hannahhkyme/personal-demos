@@ -14,7 +14,7 @@ before(async () => {
 after(() => server.close());
 
 test('serves the complete app and install assets without dependencies', async () => {
-  for (const path of ['/', '/styles.css', '/app.js', '/data.json', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png']) {
+  for (const path of ['/', '/styles.css', '/app.js', '/data.json', '/q1-plan.md', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png']) {
     const response = await fetch(base + path);
     assert.equal(response.status, 200, path);
     assert.ok((await response.arrayBuffer()).byteLength > 0, path);

@@ -1,3 +1,13 @@
+const showPlan = new URLSearchParams(location.search).get('view') === 'plan';
+document.querySelector('#bot-view').hidden = showPlan;
+document.querySelector('#plan-view').hidden = !showPlan;
+for (const link of document.querySelectorAll('.view-nav a')) {
+  if (link.dataset.view === (showPlan ? 'plan' : 'bots')) link.setAttribute('aria-current', 'page');
+  else link.removeAttribute('aria-current');
+}
+document.title = `${showPlan ? 'Q1 2027 plan' : 'Bot status'} · Chief of Staff`;
+document.querySelector('.brand-page').textContent = showPlan ? 'Q1 plan' : 'Bot status';
+
 let data;
 let owner = 'all';
 const expanded = new Set();

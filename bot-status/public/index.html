@@ -14,7 +14,7 @@
   <script src="/app.js" type="module"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to overview</a>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="topbar-inner">
     <a class="brand" href="/" aria-label="Bot status home"><img src="/icon.svg" width="30" height="30" alt=""><span>Chief of Staff</span><span class="brand-divider" aria-hidden="true">/</span><span class="brand-page">Bot status</span></a>
@@ -22,6 +22,11 @@
     </div>
   </header>
   <main id="main" class="page">
+    <nav class="view-nav" aria-label="Dashboard views">
+      <a href="/?view=bots" data-view="bots" aria-current="page">Bot status</a>
+      <a href="/?view=plan" data-view="plan">Q1 2027 plan</a>
+    </nav>
+    <div id="bot-view">
     <div class="heading">
       <div><p class="eyebrow">Your team, at a glance</p><h1>Bot status</h1><p class="subtitle">What’s moving. What’s waiting. Who’s up next.</p></div>
       <div class="snapshot"><span class="snapshot-label"><span class="dot" aria-hidden="true"></span>Saved snapshot</span><time id="snapshot-date">Loading…</time><span id="snapshot-age"></span></div>
@@ -42,6 +47,55 @@
       <aside class="panel attention" aria-labelledby="attention-title"><details class="attention-details" open><summary class="panel-heading"><span><span class="eyebrow">The next move is yours</span><strong id="attention-title">Needs your attention</strong><span class="attention-caption" id="attention-caption">Checking next steps…</span></span><span class="attention-chevron" aria-hidden="true">⌄</span></summary><ol id="actions" class="action-list"><li class="loading">Loading next steps…</li></ol><div class="teammate-notes"></div></details></aside>
     </div>
     <section class="data-note" aria-label="About this data"><span class="info-icon" aria-hidden="true">i</span><div><strong>A snapshot, not a live feed.</strong><p id="methodology">Progress estimates come from the supplied Chief of Staff overview.</p><a id="source-link" href="https://devin-gtm.devinenterprise.com/sessions/265f661310554b828d4b315930d18747" target="_blank" rel="noopener noreferrer">View source overview <span aria-hidden="true">↗</span></a></div></section>
+    </div>
+    <section id="plan-view" class="plan-view" aria-labelledby="plan-title" hidden>
+      <div class="heading">
+        <div><p class="eyebrow">Your next quarter</p><h1 id="plan-title">Q1 2027 plan</h1><p class="subtitle">Close the loops. Prove the squad. Package what works.</p></div>
+        <div class="plan-stamp"><span class="plan-badge">Proposed roadmap</span><time datetime="2026-12-17">Planning brief · 17 Dec 2026</time></div>
+      </div>
+      <section class="plan-bet" aria-labelledby="bet-title">
+        <div><p class="eyebrow">The big-project bet</p><h2 id="bet-title">One squad. Two migrations.</h2><p>Turn the bots’ separate wins into a reusable <strong>parity-gated migration bot squad</strong>: plan the slices, build in parallel, prove old-vs-new behavior, and keep humans in control of merges.</p><div class="plan-jumps"><a href="#roadmap">Explore the roadmap <span aria-hidden="true">↓</span></a><a href="#product-alignment">Why it fits Product <span aria-hidden="true">↓</span></a></div></div>
+        <dl class="plan-outcomes"><div><dt>Package</dt><dd>Reusable template + playbook</dd></div><div><dt>Prove</dt><dd>.NET 8 + Java 21</dd></div><div><dt>Measure</dt><dd>Cost, parity, review time</dd></div></dl>
+      </section>
+      <p class="plan-disclaimer">A recommendation for discussion, not an approved commitment or live task tracker. Bot progress and Notify reminders remain in <a href="/?view=bots">Bot status</a>.</p>
+      <div class="planning-grid">
+        <section class="panel plan-panel" id="roadmap" aria-labelledby="roadmap-title">
+          <div class="plan-section-heading"><p class="eyebrow">The sequence</p><h2 id="roadmap-title">Your quarter, in four moves</h2></div>
+          <ol class="roadmap">
+            <li><span class="roadmap-number" aria-hidden="true">01</span><div><p class="plan-period">January · weeks 1–2</p><h3>Close what’s open</h3><p>Move net48 Steps 2–6 forward (<a href="https://linear.app/cog-gtm/issue/COG-1784" target="_blank" rel="noopener noreferrer">COG-1784</a> through <a href="https://linear.app/cog-gtm/issue/COG-1788" target="_blank" rel="noopener noreferrer">COG-1788</a>), land or close <a href="https://github.com/hannahhkyme/claimcheck-libreoffice/pull/10" target="_blank" rel="noopener noreferrer">ClaimCheck PR #10</a>, and unblock iOS parity with Derek Wu.</p><details class="plan-details"><summary>Stale-issue cleanup</summary><p>Review COG-863, COG-865, and COG-992, identified in the brief as three copies of one August bug; close stale work including COG-864 and COG-1606.</p></details></div></li>
+            <li><span class="roadmap-number" aria-hidden="true">02</span><div><p class="plan-period">January · week 2</p><h3>Tie into the Oncall launch</h3><p>Re-point David’s incident-response workflow—Datadog alert, Jira check, human-gated PR—at a Devin Oncall demo for the <strong>January 12</strong> launch named in the brief.</p></div></li>
+            <li><span class="roadmap-number" aria-hidden="true">03</span><div><p class="plan-period">January–March</p><h3>Build, prove, and package the squad</h3><p>Combine the existing bot capabilities, prove the approach on two migration stacks, then ship the template and short playbook with measured results.</p></div></li>
+            <li><span class="roadmap-number" aria-hidden="true">04</span><div><p class="plan-period">Throughout the quarter</p><h3>Keep bot operations visible</h3><p>Keep the daily five-bot standup and track ACU cost per bot. The brief identifies cost as the top customer concern about bots.</p></div></li>
+          </ol>
+        </section>
+        <aside class="panel plan-panel success-panel" aria-labelledby="success-title">
+          <div class="plan-section-heading"><p class="eyebrow">Definition of done</p><h2 id="success-title">Evidence, not more PRs</h2></div>
+          <div class="plan-panel-body"><p>Ship a squad template/plugin, a short playbook, and two proof migrations a field team can reuse.</p><dl class="success-measures"><div><dt>ACUs per migrated module</dt><dd>Make the cost of the play visible.</dd></div><div><dt>Parity pass rate</dt><dd>Show that behavior survives the migration.</dd></div><div><dt>Human review minutes per PR</dt><dd>Measure the burden on the people approving.</dd></div></dl><p class="plan-small">Measures to establish, not reported results or agreed targets.</p></div>
+        </aside>
+      </div>
+      <section class="panel plan-panel" aria-labelledby="squad-title">
+        <div class="plan-section-heading"><p class="eyebrow">How the big bet works</p><h2 id="squad-title">Chief of Staff coordinates. Specialists deliver.</h2><p>One tracker app shows parity per module; people approve the merges.</p></div>
+        <ol class="squad-grid">
+          <li><span class="plan-period">01 · Plan</span><h3>Planner bot</h3><p>Slice the migration into reviewable modules and a clear sequence.</p></li>
+          <li><span class="plan-period">02 · Build</span><h3>Builder sessions</h3><p>Implement each slice without turning the migration into one giant PR.</p></li>
+          <li><span class="plan-period">03 · Prove</span><h3>Parity / QA bot</h3><p>Write characterization tests and record old-vs-new behavior.</p></li>
+          <li><span class="plan-period">04 · Review</span><h3>Review / merge bot</h3><p>Pre-review and batch PRs so humans approve, rather than read 170 PRs.</p></li>
+        </ol>
+        <div class="proof-grid"><div><p class="plan-period">Proof migration 1 · in flight in the brief</p><h3>net48 → .NET 8</h3><p>Start with your existing modernization work.</p></div><div><p class="plan-period">Proof migration 2 · planned in the brief</p><h3>Fund Accounting → Java 21</h3><p>Work led by Patrick Bradley, to prove this is not a one-stack trick.</p></div></div>
+        <details class="plan-details bot-origins"><summary>What your five bots already learned</summary><ul><li><strong>Modernization:</strong> a 13-project .NET 4.8.1 MVC monolith, a six-step path to .NET 8, and a tracker app.</li><li><strong>Code refactor:</strong> characterization tests, module decomposition, drift detection, and guardrails on ai-patent-analyzer.</li><li><strong>iOS Engineer:</strong> an iOS/Android component and flow-coverage parity dashboard.</li><li><strong>Git Auto Merge:</strong> backlog triage, duplicate cleanup, and merge review.</li><li><strong>David:</strong> an alert-to-PR loop with human approval gates.</li></ul></details>
+      </section>
+      <section class="panel plan-panel" id="product-alignment" aria-labelledby="alignment-title">
+        <div class="plan-section-heading"><p class="eyebrow">Product alignment</p><h2 id="alignment-title">A strong fit—with one important gap</h2><p>The planning brief connects the squad to shared meeting notes, not a confirmed Product commitment.</p></div>
+        <div class="alignment-grid">
+          <article><p class="plan-period">15 Dec · Weekly Automations Planning</p><h3>Specialized bots, visible workflows</h3><p>Q1 direction: invest broadly in bots, with Oncall and security as pillars, a visible ticket state machine, and repeatable account-team plays.</p><a href="https://notes.granola.ai/d/not_dnw3h1va21tne7" target="_blank" rel="noopener noreferrer">Read shared meeting notes <span aria-hidden="true">↗</span></a></article>
+          <article><p class="plan-period">9 Dec · Getting Started with Devin Bots</p><h3>Parity is a customer-shaped use case</h3><p>Toast highlighted migration parity with recorded QA. Reviewing 170–180 bot PRs and managing ACU budgets were open pain points.</p><a href="https://notes.granola.ai/d/not_ul8idsx023kpk1" target="_blank" rel="noopener noreferrer">Read shared meeting notes <span aria-hidden="true">↗</span></a></article>
+          <article><p class="plan-period">16 Dec · Ulta bots demo + 2027 roadmap</p><h3>A squad has a natural entry point</h3><p>Cart and search migrations are on the customer’s 2027 roadmap; Chief of Staff was pitched as the front door to 8–10 bots, with architecture review requested.</p><a href="https://notes.granola.ai/d/not_jp12iryhg0shq8" target="_blank" rel="noopener noreferrer">Read shared meeting notes <span aria-hidden="true">↗</span></a></article>
+        </div>
+        <div class="product-caveat"><strong>The gap: Product’s loudest Q1 priority is Oncall.</strong><p>The squad does not serve it directly. Keep the January Oncall demo tie-in in the plan rather than treating migration work as the whole Product agenda.</p></div>
+        <p class="field-demand">The brief also cites Linear demand across Java 21, Spring Boot 4, VB6 → .NET 8, Angular, and COBOL → Spring Boot migration demos.</p>
+      </section>
+      <details class="panel plan-limitations"><summary>Source limitations and what was not checked</summary><div><p>This is a saved planning brief, not newly verified research or a live Product roadmap.</p><ul><li>Notion was not authorized; personal Notion needed sign-in.</li><li>Google Drive, Calendar, and Slack MCP needed OAuth sign-in during the research.</li><li>Granola was connected through Christian Wencel’s account: only workspace-shared meetings, not Hannah’s own notes, were visible.</li><li>The visible Slack channels were demo channels, not a real Product-team channel.</li></ul><a href="/q1-plan.md" download="hannah-q1-2027-plan.md">Download the complete planning brief <span aria-hidden="true">↓</span></a></div></details>
+    </section>
     <footer class="footer"><span>Less chasing. More moving forward.</span><a href="https://devin-gtm.devinenterprise.com/sessions/d27cae3e945a4ae69d5665a100051dca" target="_blank" rel="noopener noreferrer">Request changes <span aria-hidden="true">↗</span></a></footer>
   </main>
   <template id="project-template"><article class="project"><button class="project-toggle" aria-expanded="false"><span class="project-top"><span class="bot-avatar"></span><span class="project-identity"><strong class="bot-name"></strong><span class="project-name"></span></span><span class="progress-number"></span><span class="chevron" aria-hidden="true">⌄</span></span><progress class="bar" max="100" value="0"></progress><span class="project-next"></span><span class="project-bottom"><span class="scope"></span><span class="owner"><span class="owner-dot" aria-hidden="true"></span><span class="owner-text"></span></span></span></button><div class="project-controls"><button class="notify-button" disabled></button><span class="notify-status" role="status"></span></div><div class="project-details" hidden><div class="project-links"></div><p class="detail-label">Latest update</p><p class="detail-summary"></p><p class="detail-label">Next step</p><p class="detail-next"></p><a class="bot-link" target="_blank" rel="noopener noreferrer">Open bot <span aria-hidden="true">↗</span></a></div></article></template>

@@ -19,6 +19,10 @@ The production HTTP server binds to `0.0.0.0:3000`. Set `PORT` to use another po
 
 To refresh it, verify the source, edit `public/data.json` (including `asOf`), commit, and redeploy under the same Devin App name. Do not imply live data by updating only the timestamp. Only display preferences (owner filter, sorting, and expanded project IDs) are kept in local browser storage; no project data is written to a database or browser storage. If storage is unavailable, the dashboard works without remembering preferences.
 
+## Q1 planning view
+
+Open `/?view=plan` for the proposed Q1 2027 roadmap, parity-gated migration squad, success measures, Product-alignment evidence, and research limitations. The original supplied brief is downloadable as `/q1-plan.md`. This is a dated recommendation, not an approved commitment or live task tracker. The default Bot status view and its saved snapshot and Notify controls are unchanged.
+
 ## Notify
 
 Each row names its waiting owner and has a **Notify** button. The server forwards only the selected project's fixed snapshot fields to the Chief of Staff incoming-webhook automation; the browser cannot choose an arbitrary recipient or message. Chief of Staff checks Slack access and sends the DM. The UI reports **requested / delivery pending**, never a confirmed DM. The request may refer to an old snapshot, which is included in the bot's instructions.
