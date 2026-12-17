@@ -142,7 +142,7 @@ select { color: var(--text); background: var(--surface); border: 0; max-width: 1
 .project-links:empty { display: none; }
 .action-list a, .teammate-note a { display: block; font-size: 12px; margin-top: 8px; }
 @media (max-width: 800px) {
-  button, select, summary, .brand, .bot-link, .project-links a, .action-list a, .teammate-note a, .data-note a, .footer a, .skip-link { min-height: 44px; }
+  button, select, summary, .brand, .bot-link, .project-links a, .action-list a, .teammate-note a, .data-note a, .footer a, .skip-link { min-height: 44px; min-inline-size: 44px; }
   .bot-link, .project-links a, .action-list a, .teammate-note a, .data-note a, .footer a { display: inline-flex; align-items: center; }
   .action-project, .text-button { padding: 10px 0; }
   select { font-size: 16px; max-width: none; }

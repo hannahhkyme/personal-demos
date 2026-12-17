@@ -15,9 +15,17 @@ try {
   }
 } catch { /* Storage can be blocked or contain an older, invalid preference. */ }
 
-if (matchMedia('(max-width: 800px)').matches) {
-  document.querySelector('.attention-details').open = false;
+function alignAttentionLayout({ matches }) {
+  const grid = document.querySelector('.content-grid');
+  const attention = document.querySelector('.attention');
+  const focused = document.activeElement;
+  grid.insertBefore(attention, matches ? document.querySelector('.overview') : null);
+  document.querySelector('.attention-details').open = !matches;
+  if (attention.contains(focused)) focused.focus({ preventScroll: true });
 }
+const mobileLayout = matchMedia('(max-width: 800px)');
+alignAttentionLayout(mobileLayout);
+mobileLayout.addEventListener('change', alignAttentionLayout);
 
 function savePreferences() {
   try {
