@@ -1,0 +1,79 @@
+{
+  "asOf": "2026-12-17T10:23:00Z",
+  "sourceLabel": "Chief of Staff overview · 17 Dec 2026",
+  "sourceUrl": "https://devin-gtm.devinenterprise.com/sessions/265f661310554b828d4b315930d18747",
+  "methodology": "Progress is an estimate from the supplied overview, not a measured completion rate. This is a saved snapshot; it does not sync automatically with bots or GitHub.",
+  "bots": [
+    {
+      "id": "ios",
+      "name": "iOS Engineer",
+      "project": "Parity Studio",
+      "scope": "iOS / Android",
+      "progress": 85,
+      "waitingOn": "Derek Wu",
+      "summary": "Acme & Blue Owl live; earlier parity PRs open.",
+      "nextAction": "Derek Wu: review and merge the mobile parity PRs.",
+      "links": [
+        { "label": "cytric iOS tests #121", "url": "https://github.com/COG-GTM/event-driven-ios/pull/121" },
+        { "label": "cytric Android alignment #87", "url": "https://github.com/COG-GTM/android-demos/pull/87" },
+        { "label": "Amdocs Android data #86", "url": "https://github.com/COG-GTM/android-demos/pull/86" },
+        { "label": "Amdocs iOS tests #123", "url": "https://github.com/COG-GTM/event-driven-ios/pull/123" }
+      ],
+      "botId": "bot-172f88d5aeb242fd9e2bebade4f5a490",
+      "initials": "iOS"
+    },
+    {
+      "id": "david",
+      "name": "David",
+      "project": "Incident response & research",
+      "scope": "Tracker & follow-ups",
+      "progress": 75,
+      "waitingOn": "Hannah",
+      "summary": "Tracker live; currency fix PR and Octolens call open.",
+      "nextAction": "Review the currency fix PR and decide on the Octolens call.",
+      "links": [{ "label": "Review currency fix PR #1", "url": "https://github.com/COG-GTM/incident-response/pull/1" }],
+      "botId": "bot-3451ba9df5d945b5850c31cdb21a3187",
+      "initials": "D"
+    },
+    {
+      "id": "merge",
+      "name": "Git Auto Merge",
+      "project": "Patent Analyzer PR board",
+      "scope": "Pull request management",
+      "progress": 70,
+      "waitingOn": "Hannah",
+      "summary": "Board live, 1 PR merged; 25 duplicate closures pending.",
+      "nextAction": "Decide on closing the 25 duplicate pull requests.",
+      "botId": "bot-fec7d92b17874cba96291acc2cb1f138",
+      "initials": "GM"
+    },
+    {
+      "id": "refactor",
+      "name": "code refactor",
+      "project": "Patent Analyzer refactoring",
+      "scope": "Codebase foundations",
+      "progress": 45,
+      "waitingOn": "Hannah",
+      "summary": "Map & foundation PRs ready; 5 refactors queued.",
+      "nextAction": "Review the map and foundation PRs before the queued refactors.",
+      "links": [
+        { "label": "Review refactor map #79", "url": "https://github.com/hannahhkyme/ai-patent-analyzer/pull/79" },
+        { "label": "Review foundation refactor #78", "url": "https://github.com/hannahhkyme/ai-patent-analyzer/pull/78" }
+      ],
+      "botId": "bot-6e96b94181b24eda942d6b16b9136e45",
+      "initials": "CR"
+    },
+    {
+      "id": "modernization",
+      "name": "Modernization",
+      "project": ".NET 4.8 → .NET 8 migration",
+      "scope": "Platform modernization",
+      "progress": 25,
+      "waitingOn": "Hannah",
+      "summary": "Step 1 of 6 merged; steps 2–6 ticketed and ready.",
+      "nextAction": "Give the go-ahead for the remaining migration steps.",
+      "botId": "bot-b80a8381325d4c18b6a69e1a49e772e5",
+      "initials": "M"
+    }
+  ]
+}
