@@ -51,7 +51,7 @@ h2 { font-size: 17px; font-weight: 650; letter-spacing: -.4px; margin: 0 0 4px; 
 .panel-heading p:not(.eyebrow) { color: var(--text-muted); font-size: 12px; margin: 0; }
 .unit-label { color: var(--text-muted); font-size: 11px; white-space: nowrap; }
 .toolbar { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.filters { display: flex; gap: 3px; }
+.filters { display: flex; flex-wrap: wrap; gap: 3px; }
 .filter { border: 0; background: transparent; color: var(--text-muted); padding: 6px 8px; border-radius: 5px; font-size: 11px; white-space: nowrap; }
 .filter:hover { color: var(--accent); background: var(--soft); }
 .filter.active { background: var(--soft); color: var(--accent); font-weight: 600; }

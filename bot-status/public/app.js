@@ -66,10 +66,49 @@ async function loadOverview() {
     document.querySelector('#project-count').textContent = data.bots.length;
     document.querySelector('#hannah-count').textContent = hannah.length;
     document.querySelector('#teammate-count').textContent = teammates.length;
-    document.querySelector('#all-filter-count').textContent = data.bots.length;
-    document.querySelector('#hannah-filter-count').textContent = hannah.length;
-    document.querySelector('#derek-filter-count').textContent = teammates.filter(bot => bot.waitingOn === 'Derek Wu').length;
-    document.querySelector('#teammate-summary').textContent = [...new Set(teammates.map(bot => bot.waitingOn))].join(', ');
+    const teammateOwners = [...new Set(teammates.map(bot => bot.waitingOn))];
+    document.querySelector('#teammate-summary').textContent = teammateOwners.join(', ') || 'No teammate blockers';
+    const filters = document.querySelector('.filters');
+    filters.replaceChildren();
+    for (const filterOwner of ['all', 'Hannah', ...teammateOwners]) {
+      const filter = document.createElement('button');
+      filter.className = 'filter';
+      filter.dataset.owner = filterOwner;
+      filter.setAttribute('aria-pressed', String(filterOwner === owner));
+      filter.textContent = filterOwner === 'all' ? 'All bots ' : filterOwner === 'Hannah' ? 'Waiting on me ' : `${filterOwner} `;
+      const count = document.createElement('span');
+      count.textContent = data.bots.filter(bot => filterOwner === 'all' || bot.waitingOn === filterOwner).length;
+      filter.append(count);
+      filter.addEventListener('click', () => setOwner(filterOwner));
+      filters.append(filter);
+    }
+    const teammateNotes = document.querySelector('.teammate-notes');
+    teammateNotes.replaceChildren();
+    for (const bot of teammates) {
+      const note = document.createElement('div');
+      note.className = 'teammate-note';
+      const icon = document.createElement('span');
+      icon.className = 'note-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = '⇄';
+      const content = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = `With ${bot.waitingOn}`;
+      const description = document.createElement('p');
+      description.textContent = `${bot.name} is waiting on ${bot.waitingOn}, not you.`;
+      const shortcut = document.createElement('button');
+      shortcut.className = 'text-button';
+      shortcut.textContent = 'View project →';
+      shortcut.setAttribute('aria-label', `View ${bot.name} project`);
+      shortcut.addEventListener('click', () => {
+        expanded.add(bot.id);
+        setOwner(bot.waitingOn);
+        document.querySelector(`#project-${bot.id} .project-toggle`).focus();
+      });
+      content.append(title, description, shortcut);
+      note.append(icon, content);
+      teammateNotes.append(note);
+    }
     const time = document.querySelector('#snapshot-date');
     time.dateTime = data.asOf;
     time.textContent = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }).format(new Date(data.asOf)) + ' UTC';
@@ -99,13 +138,7 @@ async function loadOverview() {
       item.append(number, content);
       actions.append(item);
     });
-    for (const filter of document.querySelectorAll('.filter')) filter.addEventListener('click', () => setOwner(filter.dataset.owner));
     document.querySelector('#sort').addEventListener('change', renderProjects);
-    document.querySelector('#show-derek').addEventListener('click', () => {
-      expanded.add('ios');
-      setOwner('Derek Wu');
-      document.querySelector('#project-ios .project-toggle').focus();
-    });
     renderProjects();
   } catch {
     projects.setAttribute('aria-busy', 'false');
@@ -117,7 +150,8 @@ async function loadOverview() {
     document.querySelector('#snapshot-date').textContent = 'Data unavailable';
     document.querySelector('#actions').textContent = 'Next steps are unavailable until the overview loads.';
     document.querySelector('#teammate-summary').textContent = 'Data unavailable';
-    for (const control of document.querySelectorAll('.filter, #sort, #show-derek')) control.disabled = true;
+    document.querySelector('.teammate-notes').replaceChildren();
+    for (const control of document.querySelectorAll('.filter, #sort')) control.disabled = true;
   }
 }
 
