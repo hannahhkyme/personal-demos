@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2458d3">
+  <meta name="description" content="Your bot projects, their progress, and who can move them forward.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Bot status · Chief of Staff</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to overview</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Bot status home"><img src="/icon.svg" width="30" height="30" alt=""><span>Chief of Staff</span><span class="brand-divider" aria-hidden="true">/</span><span class="brand-page">Bot status</span></a>
+    <span class="workspace">Hannah’s workspace</span>
+  </header>
+  <main id="main" class="page">
+    <div class="heading">
+      <div><p class="eyebrow">Your team, at a glance</p><h1>Bot status</h1><p class="subtitle">What’s moving. What’s waiting. Who’s up next.</p></div>
+      <div class="snapshot"><span class="snapshot-label"><span class="dot" aria-hidden="true"></span>Saved snapshot</span><time id="snapshot-date">Loading…</time></div>
+    </div>
+    <section class="stats" aria-label="Team summary">
+      <div class="stat"><div><p>Projects tracked</p><strong id="project-count">—</strong></div><span class="stat-icon" aria-hidden="true">▤</span><small>One clear view of your bots</small></div>
+      <div class="stat"><div><p>Waiting on Hannah</p><strong id="hannah-count">—</strong></div><span class="stat-icon" aria-hidden="true">↗</span><small>Projects you can move forward</small></div>
+      <div class="stat"><div><p>Waiting on a teammate</p><strong id="teammate-count">—</strong></div><span class="stat-icon" aria-hidden="true">⇄</span><small id="teammate-summary">Checking owners…</small></div>
+    </section>
+    <div class="content-grid">
+      <section class="panel overview" aria-labelledby="progress-title">
+        <div class="panel-heading"><div><h2 id="progress-title">Project progress</h2><p>Estimated completion, with the next owner in view.</p></div><span class="unit-label">0–100%</span></div>
+        <div class="toolbar"><div class="filters" role="group" aria-label="Filter by waiting owner"><button class="filter active" data-owner="all" aria-pressed="true">All bots <span id="all-filter-count">5</span></button><button class="filter" data-owner="Hannah" aria-pressed="false">Waiting on me <span id="hannah-filter-count">4</span></button><button class="filter" data-owner="Derek Wu" aria-pressed="false">Derek Wu <span id="derek-filter-count">1</span></button></div><label class="sort-label">Sort <select id="sort"><option value="desc">Most complete</option><option value="asc">Least complete</option><option value="name">Bot name</option></select></label></div>
+        <p id="result-count" class="sr-only" role="status" aria-live="polite"></p>
+        <div id="projects" class="projects" aria-busy="true"><p class="loading">Loading your bot overview…</p></div>
+        <div class="chart-footer"><span><i class="legend-dot" aria-hidden="true"></i>Estimated progress</span><span>Select a project for details <span aria-hidden="true">↗</span></span></div>
+      </section>
+      <aside class="panel attention" aria-labelledby="attention-title"><div class="panel-heading"><div><p class="eyebrow">The next move is yours</p><h2 id="attention-title">Needs your attention</h2><p>One next step for each waiting project.</p></div></div><ol id="actions" class="action-list"><li class="loading">Loading next steps…</li></ol><div class="teammate-note"><span class="note-icon" aria-hidden="true">⇄</span><div><strong>With Derek Wu</strong><p>iOS Engineer is waiting on Derek, not you.</p><button class="text-button" id="show-derek">View project <span aria-hidden="true">→</span></button></div></div></aside>
+    </div>
+    <section class="data-note" aria-label="About this data"><span class="info-icon" aria-hidden="true">i</span><div><strong>A snapshot, not a live feed.</strong><p id="methodology">Progress estimates come from the supplied Chief of Staff overview.</p><a id="source-link" href="https://devin-gtm.devinenterprise.com/sessions/265f661310554b828d4b315930d18747" target="_blank" rel="noopener noreferrer">View source overview <span aria-hidden="true">↗</span></a></div></section>
+    <footer class="footer"><span>Less chasing. More moving forward.</span><a href="https://devin-gtm.devinenterprise.com/sessions/d27cae3e945a4ae69d5665a100051dca" target="_blank" rel="noopener noreferrer">Request changes <span aria-hidden="true">↗</span></a></footer>
+  </main>
+  <template id="project-template"><article class="project"><button class="project-toggle" aria-expanded="false"><span class="project-top"><span class="bot-avatar"></span><span class="project-identity"><strong class="bot-name"></strong><span class="project-name"></span></span><span class="progress-number"></span><span class="chevron" aria-hidden="true">⌄</span></span><progress class="bar" max="100" value="0"></progress><span class="project-bottom"><span class="scope"></span><span class="owner"><span class="owner-dot" aria-hidden="true"></span><span class="owner-text"></span></span></span></button><div class="project-details" hidden><p class="detail-label">Latest update</p><p class="detail-summary"></p><p class="detail-label">Next step</p><p class="detail-next"></p><a class="bot-link" target="_blank" rel="noopener noreferrer">Open bot <span aria-hidden="true">↗</span></a></div></article></template>
+</body>
+</html>
