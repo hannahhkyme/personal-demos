@@ -7,7 +7,7 @@ import Technicians from './pages/Technicians.jsx'
 import { resetDemoData } from './lib/store.js'
 import pkg from '../package.json'
 
-const ISSUES_URL = 'https://github.com/COG-GTM/facilities-workorders/issues/new'
+const ISSUES_URL = 'https://github.com/hannahhkyme/personal-demos/issues/new'
 
 export default function App() {
   function handleReset() {
