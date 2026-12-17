@@ -19,8 +19,10 @@ function alignAttentionLayout({ matches }) {
   const grid = document.querySelector('.content-grid');
   const attention = document.querySelector('.attention');
   const focused = document.activeElement;
+  const details = document.querySelector('.attention-details');
+  const preserveOpen = attention.contains(focused) && details.open;
   grid.insertBefore(attention, matches ? document.querySelector('.overview') : null);
-  document.querySelector('.attention-details').open = !matches;
+  details.open = !matches || preserveOpen;
   if (attention.contains(focused)) focused.focus({ preventScroll: true });
 }
 const mobileLayout = matchMedia('(max-width: 800px)');
