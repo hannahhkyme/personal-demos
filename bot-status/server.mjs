@@ -14,20 +14,80 @@ const assets = new Map([
   ['/icon-512.png', ['icon-512.png', 'image/png']],
 ]);
 
-export function createAppServer() {
+export function createAppServer({ notificationUrl = process.env.BOT_STATUS_NOTIFY_WEBHOOK_URL, notificationSecret = process.env.BOT_STATUS_NOTIFY_WEBHOOK_SECRET, dispatch = fetch } = {}) {
+  const cooldowns = new Map();
   return createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'");
-    if (!['GET', 'HEAD'].includes(req.method)) {
-      res.writeHead(405, { Allow: 'GET, HEAD' }).end();
-      return;
-    }
     let pathname;
     try {
       pathname = new URL(req.url, 'http://localhost').pathname;
     } catch {
       res.writeHead(400).end('Bad request');
+      return;
+    }
+    if (pathname === '/api/notifications' && req.method === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify({ configured: Boolean(notificationUrl && notificationSecret) }));
+      return;
+    }
+    if (pathname === '/api/notify' && req.method === 'POST') {
+      res.setHeader('Content-Type', 'application/json');
+      res.setHeader('Cache-Control', 'no-store');
+      const allowedOrigins = ['https://bot-status--b6n7mh9d.preview.devinapps.com', `http://${req.headers.host}`];
+      if (!allowedOrigins.includes(req.headers.origin) || req.headers['sec-fetch-site'] === 'cross-site' || req.headers['content-type'] !== 'application/json') {
+        res.writeHead(403).end(JSON.stringify({ error: 'Please send reminders from the Bot status app.' }));
+        return;
+      }
+      if (!notificationUrl || !notificationSecret) {
+        res.writeHead(503).end(JSON.stringify({ error: 'Notifications are not connected yet. Please finish the Chief of Staff automation setup.' }));
+        return;
+      }
+      try {
+        let body = '';
+        for await (const chunk of req) {
+          body += chunk;
+          if (body.length > 512) {
+            res.writeHead(413).end(JSON.stringify({ error: 'Request is too large.' }));
+            return;
+          }
+        }
+        let input;
+        try { input = JSON.parse(body); } catch {
+          res.writeHead(400).end(JSON.stringify({ error: 'Choose a project to notify.' }));
+          return;
+        }
+        const snapshot = JSON.parse(await readFile(new URL('./public/data.json', import.meta.url)));
+        const bot = snapshot.bots.find(item => item.id === input?.id);
+        if (!bot) {
+          res.writeHead(400).end(JSON.stringify({ error: 'Unknown project.' }));
+          return;
+        }
+        if (Date.now() - (cooldowns.get(bot.id) || 0) < 300000) {
+          res.writeHead(429, { 'Retry-After': '300' }).end(JSON.stringify({ error: 'A reminder was recently requested for this project. Please wait five minutes before trying again.' }));
+          return;
+        }
+        cooldowns.set(bot.id, Date.now());
+        const response = await dispatch(notificationUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Webhook-Secret': notificationSecret },
+          body: JSON.stringify({ botId: bot.botId, botName: bot.name, waitingOn: bot.waitingOn, nextAction: bot.nextAction, snapshotAsOf: snapshot.asOf }),
+          signal: AbortSignal.timeout(8000)
+        });
+        if (!response.ok) {
+          if (response.status < 500) cooldowns.delete(bot.id);
+          res.writeHead(502).end(JSON.stringify({ error: 'The bot did not accept the reminder. Please try again later.' }));
+          return;
+        }
+        res.writeHead(202).end(JSON.stringify({ message: `Reminder requested from Chief of Staff for ${bot.waitingOn}. DM delivery is pending.` }));
+      } catch {
+        res.writeHead(502).end(JSON.stringify({ error: 'Could not confirm the reminder request. Check Slack before trying again.' }));
+      }
+      return;
+    }
+    if (!['GET', 'HEAD'].includes(req.method)) {
+      res.writeHead(405, { Allow: 'GET, HEAD' }).end();
       return;
     }
     const asset = assets.get(pathname);

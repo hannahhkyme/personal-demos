@@ -50,3 +50,41 @@ test('rejects a malformed request target without terminating the server', async 
   assert.equal(status, 400);
   assert.equal((await fetch(base + '/')).status, 200);
 });
+
+test('notification requests use fixed snapshot recipients, require same-origin JSON, and deduplicate', async () => {
+  const deliveries = [];
+  const notifier = createAppServer({
+    notificationUrl: 'https://example.invalid/webhook', notificationSecret: 'test-only-placeholder',
+    dispatch: async (url, options) => { deliveries.push({ url, options }); return { ok: true }; }
+  }).listen(0, '127.0.0.1');
+  await once(notifier, 'listening');
+  try {
+    const origin = `http://127.0.0.1:${notifier.address().port}`;
+    const request = (body, from = origin) => fetch(origin + '/api/notify', { method: 'POST', headers: { Origin: from, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    assert.equal((await (await fetch(origin + '/api/notifications')).json()).configured, true);
+    assert.equal((await request({ id: 'ios' }, 'https://attacker.invalid')).status, 403);
+    assert.equal((await request({ id: 'unknown' })).status, 400);
+    const response = await request({ id: 'ios', waitingOn: 'Untrusted recipient', nextAction: 'Do not forward this' });
+    assert.equal(response.status, 202);
+    assert.match((await response.json()).message, /delivery is pending/);
+    assert.equal(deliveries.length, 1);
+    const forwarded = JSON.parse(deliveries[0].options.body);
+    assert.equal(forwarded.waitingOn, 'Derek Wu');
+    assert.match(forwarded.nextAction, /review and merge the mobile parity PRs/);
+    assert.equal((await request({ id: 'ios' })).status, 429);
+    assert.equal(deliveries.length, 1);
+  } finally { notifier.close(); }
+});
+
+test('notification setup and delivery failures never report a sent DM', async () => {
+  for (const configured of [false, true]) {
+    const notifier = createAppServer({ notificationUrl: configured ? 'https://example.invalid' : '', notificationSecret: configured ? 'test-only-placeholder' : '', dispatch: async () => ({ ok: false, status: 403 }) }).listen(0, '127.0.0.1');
+    await once(notifier, 'listening');
+    try {
+      const origin = `http://127.0.0.1:${notifier.address().port}`;
+      const response = await fetch(origin + '/api/notify', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify({ id: 'david' }) });
+      assert.equal(response.status, configured ? 502 : 503);
+      assert.equal(typeof (await response.json()).error, 'string');
+    } finally { notifier.close(); }
+  }
+});

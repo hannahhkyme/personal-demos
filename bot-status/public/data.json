@@ -12,7 +12,13 @@
       "progress": 85,
       "waitingOn": "Derek Wu",
       "summary": "Acme & Blue Owl live; earlier parity PRs open.",
-      "nextAction": "Review the earlier parity PRs to unblock the next stage.",
+      "nextAction": "Derek Wu: review and merge the mobile parity PRs.",
+      "links": [
+        { "label": "cytric iOS tests #121", "url": "https://github.com/COG-GTM/event-driven-ios/pull/121" },
+        { "label": "cytric Android alignment #87", "url": "https://github.com/COG-GTM/android-demos/pull/87" },
+        { "label": "Amdocs Android data #86", "url": "https://github.com/COG-GTM/android-demos/pull/86" },
+        { "label": "Amdocs iOS tests #123", "url": "https://github.com/COG-GTM/event-driven-ios/pull/123" }
+      ],
       "botId": "bot-172f88d5aeb242fd9e2bebade4f5a490",
       "initials": "iOS"
     },
@@ -25,6 +31,7 @@
       "waitingOn": "Hannah",
       "summary": "Tracker live; currency fix PR and Octolens call open.",
       "nextAction": "Review the currency fix PR and decide on the Octolens call.",
+      "links": [{ "label": "Review currency fix PR #1", "url": "https://github.com/COG-GTM/incident-response/pull/1" }],
       "botId": "bot-3451ba9df5d945b5850c31cdb21a3187",
       "initials": "D"
     },
@@ -49,6 +56,10 @@
       "waitingOn": "Hannah",
       "summary": "Map & foundation PRs ready; 5 refactors queued.",
       "nextAction": "Review the map and foundation PRs before the queued refactors.",
+      "links": [
+        { "label": "Review refactor map #79", "url": "https://github.com/hannahhkyme/ai-patent-analyzer/pull/79" },
+        { "label": "Review foundation refactor #78", "url": "https://github.com/hannahhkyme/ai-patent-analyzer/pull/78" }
+      ],
       "botId": "bot-6e96b94181b24eda942d6b16b9136e45",
       "initials": "CR"
     },
