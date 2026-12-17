@@ -29,7 +29,7 @@ export default function Dashboard() {
       <section className="stats">
         <Stat label="Open" value={open.length} to="/work-orders?status=open" />
         <Stat label="Overdue" value={overdue.length} to="/work-orders?overdue=1" tone="danger" />
-        <Stat label="Urgent" value={urgent.length} to="/work-orders?priority=Urgent" tone="warning" />
+        <Stat label="Urgent" value={urgent.length} to="/work-orders?status=open&priority=Urgent" tone="warning" />
         <Stat label="Completed this week" value={completedThisWeek.length} to="/work-orders?status=Completed" />
       </section>
 
@@ -62,7 +62,7 @@ export default function Dashboard() {
             <tbody>
               {BUILDINGS.map(b => (
                 <tr key={b.id}>
-                  <td><Link to={`/work-orders?building=${b.id}`}>{b.name}</Link></td>
+                  <td><Link to={`/work-orders?status=open&building=${b.id}`}>{b.name}</Link></td>
                   <td className="num mono">{open.filter(w => w.building === b.id).length}</td>
                   <td className="num mono">{urgent.filter(w => w.building === b.id).length}</td>
                 </tr>
