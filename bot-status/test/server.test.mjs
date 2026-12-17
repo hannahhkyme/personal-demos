@@ -1,6 +1,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
+import { request } from 'node:http';
 import { createAppServer } from '../server.mjs';
 
 let server;
@@ -35,4 +36,17 @@ test('does not expose source files or allow writes', async () => {
   const head = await fetch(base + '/', { method: 'HEAD' });
   assert.equal(head.status, 200);
   assert.equal(await head.text(), '');
+});
+
+test('rejects a malformed request target without terminating the server', async () => {
+  const status = await new Promise((resolve, reject) => {
+    const req = request(base, { path: 'http://[' }, response => {
+      response.resume();
+      resolve(response.statusCode);
+    });
+    req.on('error', reject);
+    req.end();
+  });
+  assert.equal(status, 400);
+  assert.equal((await fetch(base + '/')).status, 200);
 });

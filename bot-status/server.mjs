@@ -23,7 +23,14 @@ export function createAppServer() {
       res.writeHead(405, { Allow: 'GET, HEAD' }).end();
       return;
     }
-    const asset = assets.get(new URL(req.url, 'http://localhost').pathname);
+    let pathname;
+    try {
+      pathname = new URL(req.url, 'http://localhost').pathname;
+    } catch {
+      res.writeHead(400).end('Bad request');
+      return;
+    }
+    const asset = assets.get(pathname);
     if (!asset) {
       res.writeHead(404).end('Not found');
       return;
